@@ -23,6 +23,11 @@ jobs:
           fi
           ls -la StreamBridge
 
+      - name: Set Java 17 and Kotlin 17 target
+        run: |
+          python3 -c 'p="StreamBridge/app/build.gradle.kts"; s=open(p).read(); o="compileSdk = 35"; n="compileSdk = 35\n    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = \"17\" }"; open(p,"w").write(s.replace(o,n,1)) if "compileOptions" not in s and o in s else None'
+          cat StreamBridge/app/build.gradle.kts
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
